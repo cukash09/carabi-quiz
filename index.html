@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="اختبار عربي من الوحدة الأولى والثانية في كتاب الطالب الثاني." />
+  <title>اختبار اللغة العربية | الوحدتان الأولى والثانية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="glow glow-one"></div>
+  <div class="glow glow-two"></div>
+
+  <main class="page-shell">
+    <header class="hero-panel">
+      <div class="top-line">
+        <div class="brand-mark" aria-hidden="true">ع</div>
+        <span>اختبار اللغة العربية · كتاب الطالب الثاني</span>
+      </div>
+      <div class="hero-content">
+        <div>
+          <p class="eyebrow">الوحدتان الأولى والثانية</p>
+          <h1>اختبر فهمك<br /><span>للغة العربية</span></h1>
+          <p class="hero-copy">اختبار قصير من ٢٠ سؤالًا حول العناية بالصحة والترويح عن النفس.</p>
+        </div>
+        <div class="hero-badge" aria-label="20 سؤالًا">
+          <strong>٢٠</strong>
+          <span>سؤالًا</span>
+        </div>
+      </div>
+      <div class="unit-pills" aria-label="موضوعا الاختبار">
+        <span class="unit-pill health"><i></i> الوحدة الأولى: العناية بالصحة</span>
+        <span class="unit-pill recreation"><i></i> الوحدة الثانية: الترويح عن النفس</span>
+      </div>
+    </header>
+
+    <section class="quiz-panel" aria-labelledby="quizTitle">
+      <div class="progress-header">
+        <div>
+          <p class="section-label">تقدّمك في الاختبار</p>
+          <h2 id="quizTitle"><span id="answeredCount">٠</span> من ٢٠ مجاب عنها</h2>
+        </div>
+        <div class="progress-percent" id="progressPercent">٠٪</div>
+      </div>
+      <div class="progress-track" aria-hidden="true"><div id="progressFill" class="progress-fill"></div></div>
+
+      <form id="quizForm" novalidate>
+        <div class="student-details">
+          <div class="field-group">
+            <label for="studentName">اسم الطالب <span>مطلوب</span></label>
+            <input id="studentName" name="name" type="text" placeholder="اكتب اسمك الكامل" autocomplete="name" required />
+          </div>
+          <div class="field-group">
+            <label for="studentEmail">البريد الإلكتروني <span>مطلوب</span></label>
+            <input id="studentEmail" name="email" type="email" placeholder="example@gmail.com" autocomplete="email" required dir="ltr" />
+          </div>
+        </div>
+
+        <div class="section-intro">
+          <span class="section-icon">١</span>
+          <div><p>اختيار من متعدد</p><span>اختر الإجابة الصحيحة لكل سؤال</span></div>
+        </div>
+        <div id="multipleChoiceContainer"></div>
+
+        <div class="section-intro fill-intro">
+          <span class="section-icon">٢</span>
+          <div><p>أكمل الفراغ</p><span>اكتب الكلمة المناسبة في المكان الفارغ</span></div>
+        </div>
+        <div id="fillBlankContainer"></div>
+
+        <div class="submit-zone">
+          <div class="submit-note">
+            <span class="check-icon" aria-hidden="true">✓</span>
+            <p>بعد الضغط على الإرسال ستظهر نتيجتك والإجابات التي تحتاج إلى مراجعة، وستصل النتيجة إلى البريد المخصص.</p>
+          </div>
+          <button class="primary-button" type="submit">
+            <span>إرسال الاختبار</span>
+            <span class="arrow" aria-hidden="true">←</span>
+          </button>
+        </div>
+        <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="resultsPanel" class="results-panel" aria-labelledby="resultsTitle" hidden>
+      <div class="results-header">
+        <div>
+          <p class="section-label">اكتمل الاختبار</p>
+          <h2 id="resultsTitle">نتيجتك في الاختبار</h2>
+        </div>
+        <div class="score-ring" id="scoreRing" aria-label="النتيجة">
+          <div><strong id="scoreValue">٠</strong><span>/ ٢٠</span></div>
+        </div>
+      </div>
+      <div class="result-message" id="resultMessage"></div>
+      <div class="result-grid">
+        <div class="result-card"><span>الإجابات الصحيحة</span><strong id="correctCount">٠</strong></div>
+        <div class="result-card"><span>الإجابات الخاطئة</span><strong id="incorrectCount">٠</strong></div>
+        <div class="result-card"><span>غير مجاب عنها</span><strong id="unansweredCount">٠</strong></div>
+        <div class="result-card"><span>النسبة المئوية</span><strong id="percentageValue">٠٪</strong></div>
+      </div>
+      <div class="review-heading">
+        <div>
+          <p class="section-label">مراجعة الإجابات</p>
+          <h3>تعرّف إلى الإجابات التي تحتاج إلى مراجعة</h3>
+        </div>
+        <button id="retakeButton" class="secondary-button" type="button">إعادة الاختبار</button>
+      </div>
+      <div id="reviewList" class="review-list"></div>
+    </section>
+
+    <footer class="page-footer">
+      <span>مبني على الوحدتين الأولى والثانية</span>
+      <span>بالتوفيق والنجاح · <strong>YOUR NAME</strong></span>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
